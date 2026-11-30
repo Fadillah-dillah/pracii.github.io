@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulir pemesanan meja dan reservasi jamuan di Restoran Pracimasana Mangkunegaran.">
+  <title>Reservasi Meja — Restoran Pracimasana</title>
+</head>
+<body>
+
+  <a href="#konten-utama">Langsung menuju konten utama</a>
+
+  <header>
+    <h1>Restoran Pracimasana Mangkunegaran</h1>
+    <p><em>Layanan Pemesanan Meja Jamuan dan Permintaan Khusus</em></p>
+
+    <nav aria-label="Navigasi Utama">
+      <ul>
+        <li><a href="index.html">Beranda &amp; Profil</a></li>
+        <li><a href="menu-sesi.html">Daftar Menu &amp; Jadwal Sesi</a></li>
+        <li><a href="reservasi.html" aria-current="page">Reservasi Meja</a></li>
+      </ul>
+    </nav>
+    <hr>
+  </header>
+
+  <main id="konten-utama">
+
+    <section aria-labelledby="judul-form">
+      <h2 id="judul-form">Formulir Reservasi Meja Pracimasana</h2>
+      <p>Kolom bertanda bintang (<abbr title="Wajib diisi">*</abbr>) wajib diisi dengan benar sebelum mengirimkan formulir.</p>
+
+      <form action="konfirmasi-reservasi.html" method="get" aria-describedby="keterangan-form">
+        <p id="keterangan-form"><small>Informasi ini digunakan untuk penjadwalan meja dan penyesuaian kebutuhan jamuan Anda.</small></p>
+
+        <fieldset>
+          <legend><strong>1. Identitas Pemesan Meja</strong></legend>
+
+          <p>
+            <label for="nama-pemesan">Nama Lengkap Pemesan <abbr title="Wajib diisi">*</abbr>:</label><br>
+            <input type="text" id="nama-pemesan" name="nama_pemesan" required minlength="3" maxlength="80" placeholder="Contoh: Dyah Ayu" autocomplete="name">
+          </p>
+
+          <p>
+            <label for="email-pemesan">Alamat Surel (Email) <abbr title="Wajib diisi">*</abbr>:</label><br>
+            <input type="email" id="email-pemesan" name="email_pemesan" required placeholder="nama@domain.com" autocomplete="email">
+          </p>
+
+          <p>
+            <label for="telepon-pemesan">Nomor Telepon / WhatsApp <abbr title="Wajib diisi">*</abbr>:</label><br>
+            <input type="tel" id="telepon-pemesan" name="telepon_pemesan" required pattern="[0-9+]{10,15}" placeholder="081234567890" aria-describedby="bantuan-telp" autocomplete="tel">
+            <br><small id="bantuan-telp">Isi 10 hingga 15 digit angka (boleh diawali tanda +).</small>
+          </p>
+
+          <p>
+            <label for="kota-asal">Kota Asal Tamu:</label><br>
+            <input type="text" id="kota-asal" name="kota_asal" list="pilihan-kota" placeholder="Pilih atau ketik nama kota">
+            <datalist id="pilihan-kota">
+              <option value="Surakarta">
+              <option value="Yogyakarta">
+              <option value="Semarang">
+              <option value="Jakarta">
+              <option value="Surabaya">
+              <option value="Bandung">
+	      <option value="Medan">
+	      <option value="Makassar">
+            </datalist>
+          </p>
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+          <legend><strong>2. Jadwal Jamuan &amp; Pilihan Area Meja</strong></legend>
+
+          <p>
+            <label for="tanggal-reservasi">Tanggal Kedatangan <abbr title="Wajib diisi">*</abbr>:</label><br>
+            <input type="date" id="tanggal-reservasi" name="tanggal_reservasi" required min="2026-01-01">
+          </p>
+
+          <p>
+            <label for="sesi-jamuan">Pilihan Sesi Jamuan <abbr title="Wajib diisi">*</abbr>:</label><br>
+            <select id="sesi-jamuan" name="sesi_jamuan" required>
+              <option value="">-- Pilih Sesi Jamuan --</option>
+              <optgroup label="Sesi Siang &amp; Sore">
+                <option value="sesi-1">Sesi 1 — Pukul 10.00 WIB (Brunch / Pagi)</option>
+                <option value="sesi-2">Sesi 2 — Pukul 12.00 WIB (Makan Siang)</option>
+                <option value="sesi-3">Sesi 3 — Pukul 14.30 WIB (Teh Sore &amp; Dessert)</option>
+              </optgroup>
+              <optgroup label="Sesi Senja &amp; Malam">
+                <option value="sesi-4">Sesi 4 — Pukul 17.00 WIB (Jamuan Senja)</option>
+                <option value="sesi-5">Sesi 5 — Pukul 19.00 WIB (Makan Malam)</option>
+              </optgroup>
+            </select>
+          </p>
+
+          <p>
+            <label for="jumlah-tamu">Jumlah Tamu (1–20 orang) <abbr title="Wajib diisi">*</abbr>:</label><br>
+            <input type="number" id="jumlah-tamu" name="jumlah_tamu" required min="1" max="20" value="2">
+          </p>
+
+          <p><strong>Pilihan Area Meja <abbr title="Wajib diisi">*</abbr>:</strong></p>
+          <ul>
+            <li>
+              <input type="radio" id="meja-indoor" name="area_meja" value="indoor_utama" required checked>
+              <label for="meja-indoor">Ruang Utama Dalam Gedung (<em>Indoor</em> Pracimasana)</label>
+            </li>
+            <li>
+              <input type="radio" id="meja-teras" name="area_meja" value="teras_air_mancur">
+              <label for="meja-teras">Teras Luar Menghadap Air Mancur</label>
+            </li>
+            <li>
+              <input type="radio" id="meja-paviliun" name="area_meja" value="paviliun_keluarga">
+              <label for="meja-paviliun">Meja Paviliun Rombongan / Keluarga</label>
+            </li>
+          </ul>
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+          <legend><strong>3. Preferensi Pelayanan &amp; Persetujuan Tata Busana</strong></legend>
+
+          <p><strong>Fasilitas Tambahan (Opsional):</strong></p>
+          <ul>
+            <li>
+              <input type="checkbox" id="fasilitas-anak" name="fasilitas[]" value="kursi_anak">
+              <label for="fasilitas-anak">Kursi makan khusus balita / anak (<em>high chair</em>)</label>
+            </li>
+            <li>
+              <input type="checkbox" id="fasilitas-difabel" name="fasilitas[]" value="akses_kursi_roda">
+              <label for="fasilitas-difabel">Penempatan meja dengan akses mudah untuk pengguna kursi roda</label>
+            </li>
+            <li>
+              <input type="checkbox" id="fasilitas-cerita-menu" name="fasilitas[]" value="penjelasan_menu">
+              <label for="fasilitas-cerita-menu">Penjelasan sejarah kuliner di balik menu yang dipesan</label>
+            </li>
+          </ul>
+
+          <p>
+            <label for="catatan-alergi">Catatan Alergi Bahan Makanan atau Permintaan Khusus:</label><br>
+            <textarea id="catatan-alergi" name="catatan_alergi" rows="4" cols="50" placeholder="Tuliskan informasi alergi makanan (kacang, makanan laut, susu) atau keperluan perayaan ulang tahun/jamuan..."></textarea>
+          </p>
+
+          <p>
+            <input type="checkbox" id="persetujuan-aturan" name="persetujuan_aturan" required>
+            <label for="persetujuan-aturan">
+              Saya menyatakan telah membaca dan bersedia mematuhi tata busana tamu Restoran Pracimasana (tidak mengenakan batik motif Parang/Lereng maupun sandal jepit) <abbr title="Wajib diisi">*</abbr>.
+            </label>
+          </p>
+        </fieldset>
+
+        <br>
+
+        <p>
+          <button type="submit">Kirim Reservasi Meja</button>
+          <button type="reset">Ulangi Pengisian</button>
+        </p>
+      </form>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="judul-tanya-jawab">
+      <h2 id="judul-tanya-jawab">Pertanyaan Umum Reservasi Restoran</h2>
+
+      <details>
+        <summary><strong>Apakah bisa memesan menu terlebih dahulu sebelum datang?</strong></summary>
+        <p>Pemesanan menu dilakukan langsung di meja saat sesi jamuan berlangsung, sedangkan pemesanan khusus rombongan dapat dituliskan pada kolom catatan reservasi.</p>
+      </details>
+
+      <details>
+        <summary><strong>Berapa batas toleransi keterlambatan kedatangan tamu?</strong></summary>
+        <p>Tamu disarankan tiba 15 menit sebelum sesi dimulai. Keterlambatan lebih dari 20 menit dapat memengaruhi ketersediaan meja pada sesi tersebut.</p>
+      </details>
+    </section>
+
+  </main>
+
+  <footer>
+    <hr>
+    <p><a href="index.html">&larr; Kembali ke Beranda &amp; Profil</a></p>
+    <p><small>&copy; 2026 Restoran Pracimasana Mangkunegaran.</small></p>
+  </footer>
+
+</body>
+</html>
